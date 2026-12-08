@@ -934,6 +934,26 @@ class ProbackupApp:
         ]
         return self.run(cmd + options, expect_error=expect_error)
 
+    def parquet_push(self, parquet_dir, old_binary=False, options=None, expect_error=False):
+        if options is None:
+            options = []
+        cmd = [
+            'parquet-push',
+            '--backup-path={0}'.format(parquet_dir),
+        ]
+
+        return self.run(cmd + options, old_binary=old_binary, expect_error=expect_error)
+
+    def parquet_get(self, parquet_dir, old_binary=False, options=None, expect_error=False):
+        if options is None:
+            options = []
+        cmd = [
+            'parquet-get',
+            '--backup-path={0}'.format(parquet_dir),
+        ]
+
+        return self.run(cmd + options, old_binary=old_binary, expect_error=expect_error)
+
     def maintain(
             self, instance=None, backup_id=None,
             options=None, old_binary=False, gdb=False, expect_error=False
