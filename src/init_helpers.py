@@ -122,10 +122,8 @@ class Init(object):
         postgres = os_ops.build_path(pg_bin, 'postgres.exe' if os_name == 'nt' else 'postgres')
 
         if os_name == 'posix':
-            ldd = os_ops.exec_command(
-                ['ldd', postgres],
-                encoding='utf-8')
-            self.is_lz4_enabled = 'liblz4.so' in ldd
+            self.is_lz4_enabled = __class__._lz4_enabled_posix(
+                os_ops, postgres)
         elif os_name == 'nt':
             pe = pefile.PE(postgres, fast_load=True)
             pe.parse_data_directories(directories=[
@@ -442,6 +440,16 @@ class Init(object):
         initdb="initdb",
         postgres="postgres",
     )
+
+    @staticmethod
+    def _lz4_enabled_posix(os_ops, postgres):
+        try:
+            if os_ops.read_binary(postgres, 0, 4) != b'\x7fELF':
+                return False
+            return 'liblz4.so' in os_ops.exec_command(
+                ['ldd', postgres], encoding='utf-8')
+        except (OSError, testgres.ExecUtilException):
+            return False
 
     @staticmethod
     def _get_binary_names(
