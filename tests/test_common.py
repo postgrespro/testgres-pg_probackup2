@@ -11,7 +11,7 @@ class TestCommon:
 
         assert v.major == 0
         assert v.minor == 11
-        assert v.micro == 1
+        assert v.micro == 2
 
         assert str(v) == pg_probackup2_version
         return
