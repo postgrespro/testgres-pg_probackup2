@@ -938,8 +938,7 @@ class ProbackupApp:
         if options is None:
             options = []
         cmd = [
-            'parquet-push',
-            '--backup-path={0}'.format(parquet_dir),
+            'parquet-push'
         ]
 
         return self.run(cmd + options, old_binary=old_binary, expect_error=expect_error)
@@ -949,7 +948,6 @@ class ProbackupApp:
             options = []
         cmd = [
             'parquet-get',
-            '--backup-path={0}'.format(parquet_dir),
         ]
 
         return self.run(cmd + options, old_binary=old_binary, expect_error=expect_error)
